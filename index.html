@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL PRODUCT FIYO</title>
+    <style>
+        /* --- KODE CSS DIMULAI DI SINI --- */
+        :root {
+            --neon-blue: #00ffff;
+            --neon-red: rgba(255, 0, 0, 0.4);
+            --text-color: #e0f7fa;
+        }
+
+        body {
+            background-color: #000000;
+            color: var(--text-color);
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            text-shadow: 0 0 3px var(--neon-blue);
+        }
+
+        .background-vortex {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, var(--neon-red) 0%, rgba(0, 0, 0, 0) 60%);
+            box-shadow: 
+                0 0 100px var(--neon-red) inset,
+                0 0 200px rgba(255, 0, 0, 0.3) inset;
+            
+            background-image: repeating-radial-gradient(
+                circle at center,
+                transparent,
+                transparent 15px,
+                var(--neon-red) 15px,
+                var(--neon-red) 16px
+            );
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            padding: 40px 20px;
+            z-index: 10;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .main-title {
+            margin-bottom: 20px; /* Kurangi margin karena ada pemutar musik */
+        }
+
+        .main-title h1 {
+            font-size: 3em;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .main-title .subtitle {
+            font-size: 0.9em;
+            color: #66ffff;
+            border: 1px solid var(--neon-blue);
+            display: inline-block;
+            padding: 5px 15px;
+            margin-top: 10px;
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        /* --- STYLES BARU UNTUK PEMUTAR MUSIK --- */
+        .audio-player-container {
+            margin: 20px auto 40px auto;
+            padding: 10px 20px;
+            max-width: 600px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue), 0 0 20px rgba(0, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .audio-player-container audio {
+            width: 100%;
+            filter: hue-rotate(180deg) saturate(1.5); /* Memberi sedikit efek warna pada pemutar audio standar */
+        }
+        /* -------------------------------------- */
+
+        .banner-image-container {
+            width: 100%;
+            max-width: 100%;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            padding-bottom: 35%;
+            position: relative;
+        }
+
+        .banner-image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-row-wrapper {
+            overflow-x: auto;
+            overflow-y: hidden;
+            width: 100%;
+            padding: 10px 0;
+            margin-bottom: 40px;
+            white-space: nowrap;
+            padding-bottom: 20px; 
+        }
+        .card-row-wrapper::-webkit-scrollbar { height: 8px; }
+        .card-row-wrapper::-webkit-scrollbar-thumb { background: rgba(0, 255, 255, 0.5); border-radius: 10px; }
+        .card-row-wrapper::-webkit-scrollbar-track { background: rgba(255, 0, 0, 0.1); }
+
+        .card-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-start; 
+            flex-wrap: nowrap; 
+            min-width: calc(300px * 5 + 20px * 4 + 40px); 
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            width: 300px;
+            min-width: 300px; 
+            padding: 20px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            box-sizing: border-box;
+        }
+
+        /* --- Sisa CSS dari sebelumnya (tetap) --- */
+        .card-header { border-bottom: 1px solid var(--neon-blue); padding-bottom: 10px; margin-bottom: 10px; }
+        .card-header h2 { font-size: 1.1em; margin: 0; text-transform: uppercase; color: var(--neon-blue); }
+        .card-header .price { font-size: 1.4em; color: #ff00ff; margin-top: 5px; }
+        .card-body p { font-size: 0.85em; color: var(--text-color); margin: 4px 0; }
+        .card-body .mention { color: #00ff00; font-style: italic; margin-top: 10px; font-size: 0.75em; }
+        .action-area { text-align: center; flex-grow: 1; display: flex; align-items: center; justify-content: center; }
+        .action-button { background: transparent; color: var(--neon-blue); border: 2px solid var(--neon-blue); padding: 8px 20px; font-size: 0.9em; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 5px var(--neon-blue); transition: background-color 0.3s; }
+        .card-footer { display: flex; justify-content: space-between; margin-top: 15px; border-top: 1px solid var(--neon-blue); padding-top: 10px; }
+        .footer-item { border: 1px solid var(--neon-blue); box-shadow: 0 0 5px var(--neon-blue); padding: 4px 8px; display: flex; align-items: center; gap: 4px; font-size: 0.75em; color: var(--neon-blue); }
+        .footer-item .icon { font-size: 1.1em; }
+        .footer-item.add-icon { font-size: 1.3em; padding: 0 8px; }
+
+        .admin-contact {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+            width: 100%;
+            box-sizing: border-box;
+            color: var(--text-color);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .contact-link {
+            text-decoration: none;
+            color: var(--neon-blue);
+            font-size: 1.1em;
+            padding: 10px 15px;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+        /* --- KODE CSS SELESAI DI SINI --- */
+    </style>
+</head>
+<body>
+    <div class="background-vortex"></div>
+    <div class="container">
+        <header class="main-title">
+            <h1>#1!. FIYO NOT DEV</h1>
+            <div class="subtitle">ALL PRODUCT FIYO</div>
+        </header>
+
+        <div class="audio-player-container">
+            <audio controls loop>
+                <source src="https://files.catbox.moe/z4x5se.mp3" type="audio/mp3">
+                Browser Anda tidak mendukung elemen audio.
+            </audio>
+        </div>
+
+        <div class="banner-image-container">
+            <img src="https://files.catbox.moe/op4cz7.jpg" alt="Banner Image 1">
+        </div>
+
+        <div class="card-row-wrapper">
+            <section class="card-grid">
+                <div class="card">
+                    <div class="card-header"><h2>PT FUNCTION SINAR BULAN</h2></div>
+                    <div class="card-body"><p>Tom date primary neom</p><p>Soup scate smarter ad count erpenduore aorferith a wellou.</p><p class="mention">@FIYO</p></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>UNTUK BUG ORANG</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>PRICE 20K</span></div>
+                        <div class="footer-item add-icon"><span>+</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>APK BUG DARK KNIFE</h2></div>
+                    <div class="card-body"><p>SEMINGGU 10k BULAN 25k</p><p>PERMANEN 30k</p><p class="mention">© FIYO</p></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>APK BUG WHATSAPP</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>10-30k</span></div>
+                        <div class="footer-item add-icon"><span>+</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>TITEL DARK KNIFE</h2><p class="price">TERGANTUNG MAU BUY APA</p></div>
+                    <div class="card-body action-area"><button class="action-button">reseller 35k owner 40k PT 50k TK 55k</button></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>e-wallet</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>35-55K ( TERGANTUNG MAU BELI APAK )</span></div>
+                        <div class="footer-item add-icon"><span>📍</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>SEWA BOT WA</h2><p class="price">$10K </p></div>
+                    <div class="card-body"><p>Replicate primary neom.</p><p>Cipher protocol established for secure transaction routing.</p><p class="mention">@sys_protocol_a</p></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>UNTUK PAMERIN KE TEMEN</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>10K</span></div>
+                        <div class="footer-item add-icon"><span>*</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>SEWA BOT TELE </h2><p class="price">$10K</p></div>
+                    <div class="card-body action-area"><button class="action-button">Execute Logic</button></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>e-wallet</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>10K ( UNTUK BUG TEMEN / PAMER )</span></div>
+                        <div class="footer-item add-icon"><span>+</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="banner-image-container">
+            <img src="https://files.catbox.moe/op4cz7.jpg" alt="Banner Image 2">
+        </div>
+
+        <div class="card-row-wrapper">
+            <section class="card-grid">
+                <div class="card">
+                    <div class="card-header"><h2>SC DARK KNIFE V1 </h2></div>
+                    <div class="card-body"><p>Ensure temporal integrity.</p><p>Check capacitor discharge rate and stabilize quantum entanglement fields.</p><p class="mention">@time_guard_unit</p></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>VIA TELEGRAM</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>10K FREE UP</span></div>
+                        <div class="footer-item add-icon"><span>+</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>SC DARK KNIFE VIA </h2><p class="price">$8K NO UP</p></div>
+                    <div class="card-body action-area"><button class="action-button">Activate Nexus</button></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>VIA WA </span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>8k</span></div>
+                        <div class="footer-item add-icon"><span>*</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>TITEL SC DARK KNIFE</h2></div>
+                    <div class="card-body"><p>reseller 20k owner 25k</p><p>PT 30k tangan kanan 40k.</p><p class="mention">@fiyo</p></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>TERGANTUNG MAU BUY YG MANA</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>20-40K</span></div>
+                        <div class="footer-item add-icon"><span>+</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>jasa buat sc </h2><p class="price">$30k free func</p></div>
+                    <div class="card-body action-area"><button class="action-button">Engage Echo</button></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>bebas mau via apa</span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>30k</span></div>
+                        <div class="footer-item add-icon"><span>📍</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2>MUIRD BIKIN SC</h2></div>
+                    <div class="card-body"><p>Optimize energy flow.</p><p>Stabilize plasma resonance frequency for long-range transmission.</p><p class="mention">@fiyo</p></div>
+                    <div class="card-footer">
+                        <div class="footer-item icon-text"><span>🔗</span><span>FREE AJARIN BUAT SC </span></div>
+                        <div class="footer-item icon-text"><span>💰</span><span>20K</span></div>
+                        <div class="footer-item add-icon"><span>+</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="admin-contact">
+            <h3>Hubungi Admin</h3>
+            <div class="contact-links">
+                <a href="https://t.me/forturnix17" target="_blank" class="contact-link">
+                    <span class="icon">💬</span> Telegram
+                </a>
+                <a href="https://wa.me/6289689023040" target="_blank" class="contact-link">
+                    <span class="icon">💬</span> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
